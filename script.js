@@ -31,7 +31,9 @@ if (search) {
       if (!product.hidden) matches++;
     }
     document.querySelector("#count").textContent = query
-      ? matches + " von " + products.length + " Angeboten"
+      ? matches
+        ? matches + " von " + products.length + " Angeboten"
+        : "Kein Treffer. Probiere einen kürzeren Namen oder frag uns direkt."
       : "";
   };
   search.addEventListener("input", filter);
@@ -71,8 +73,11 @@ const form = document.querySelector("form");
 if (Object.hasOwn(names, slug)) {
   if (location.pathname.match(/\/dashboard(?:\.html)?$/))
     location.replace("produkte.html#" + slug);
-  if (form && !form.elements.message.value) {
-    form.elements.message.value =
+  if (form) {
+    document.querySelector(".contact h1").textContent =
+      names[slug] + " anfragen";
+    form.querySelector("button").textContent = "Anfrage senden";
+    form.elements.message.defaultValue =
       "Hallo Flimando,\n\nich interessiere mich für " +
       names[slug] +
       "-Hosting. Bitte schickt mir ein Angebot.\n\nWeitere Angaben zum Projekt:\n";
@@ -107,22 +112,64 @@ if (form)
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const drawing = document.querySelector("#rack");
 if (drawing) {
-  const hero = drawing.closest(".hero");
-  hero.addEventListener("pointermove", (event) => {
-    if (motion.matches || event.pointerType !== "mouse") return;
-    const box = hero.getBoundingClientRect();
-    drawing.style.setProperty(
-      "--x",
-      (0.5 - (event.clientY - box.top) / box.height) * 7 + "deg",
-    );
-    drawing.style.setProperty(
-      "--y",
-      ((event.clientX - box.left) / box.width - 0.5) * 10 + "deg",
-    );
+  motion.addEventListener("change", () => {
+    if (motion.matches)
+      drawing.querySelectorAll(".pulse").forEach((line) => {
+        line.getAnimations().forEach((animation) => animation.cancel());
+      });
   });
-  const reset = () => drawing.removeAttribute("style");
-  hero.addEventListener("pointerleave", reset);
-  motion.addEventListener("change", reset);
+  const picker = document.querySelector("#picker");
+  const game = document.querySelector("#game");
+  const price = document.querySelector("#price");
+  const request = document.querySelector("#request");
+  const features = document.querySelector("#features");
+  const shortcuts = [...document.querySelectorAll('.quick a[href^="#"]')];
+  for (const [id, name] of Object.entries(names)) {
+    game.add(new Option(name, id));
+  }
+
+  function selectGame(id, animate = false) {
+    game.value = id;
+    const product = products.find((item) => item.id === id);
+    price.textContent =
+      product?.querySelector("small").textContent ?? "Auf Anfrage";
+    request.href = "kontakt.html?product=" + id;
+    request.setAttribute("aria-label", "Server anfragen für " + names[id]);
+    features.href = (product ? "" : "produkte.html") + "#" + id;
+    for (const link of shortcuts) {
+      if (link.hash === "#" + id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+    if (!animate || motion.matches) return;
+    // A single packet travels from the controller through both patch cables.
+    drawing.querySelectorAll(".pulse").forEach((line, i) => {
+      line.getAnimations().forEach((animation) => animation.cancel());
+      line.animate(
+        [
+          { strokeDashoffset: i ? 32 : -1000 },
+          { strokeDashoffset: i ? -1000 : 32 },
+        ],
+        { duration: i ? 360 : 460, delay: i ? 460 : 0, easing: "linear" },
+      );
+    });
+  }
+  const fromHash = () =>
+    products.find((product) => "#" + product.id === location.hash)?.id;
+  selectGame(fromHash() || game.value);
+  picker.hidden = false;
+  document.querySelector("#fallback").hidden = true;
+  game.addEventListener("change", () => selectGame(game.value, true));
+  window.addEventListener("pageshow", () => selectGame(game.value));
+  window.addEventListener("hashchange", () => {
+    const id = fromHash();
+    if (id) selectGame(id);
+  });
+  shortcuts.forEach((link) =>
+    link.addEventListener("click", () => selectGame(link.hash.slice(1), true)),
+  );
+  features.addEventListener("click", () => {
+    if (features.pathname === location.pathname) openProduct(features.hash);
+  });
 
   const steps = document.querySelector(".steps");
   const stations = [...steps.children];
@@ -159,21 +206,29 @@ if (drawing) {
     const y = svg.bottom - origin.top;
     const w = end.left - origin.left + 1.5 - x;
     const h = end.top - origin.top - y;
+    const mobile = matchMedia("(max-width:760px)").matches;
     const turn = h - innerWidth * 0.045;
+    // On narrow screens pass outside the shortcuts, then underneath the heading.
+    const inset = mobile
+      ? svg.left + (svg.width * 20) / 620 - innerWidth * 0.025
+      : 0;
     Object.assign(route.style, {
-      left: x - 4 + "px",
+      left: x - inset - 4 + "px",
       top: y - 1 + "px",
-      width: w + 8 + "px",
+      width: w + inset + 8 + "px",
       height: h + 4 + "px",
     });
     route
       .querySelector("path")
       .setAttribute(
         "d",
-        `M4 0 V${turn - 12} q0 12 12 12 H${w - 8} q12 0 12 12 V${h}`,
+        mobile
+          ? `M${inset + 4} 0 H4 V${turn} H${inset + w + 4} V${h}`
+          : `M4 0 V${turn - 12} q0 12 12 12 H${w - 8} q12 0 12 12 V${h}`,
       );
   };
   const observer = new ResizeObserver(resizeRoute);
   observer.observe(document.querySelector(".sheet"));
   observer.observe(document.querySelector(".art"));
+  observer.observe(document.querySelector(".track"));
 }

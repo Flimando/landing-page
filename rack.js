@@ -57,7 +57,7 @@ const cable =
   "M127 279H57Q20 279 20 242V119Q20 83 56 83H125Q150 83 150 58V44Q150 15 179 15H274Q304 15 304 45V82";
 const output = "M187 298v162q0 40 -40 40H62q-42 0 -42 42v60";
 const lead = (d) =>
-  `<path d="${d}" stroke="var(--navy)" stroke-width="11"/><path d="${d}" stroke="${orange}" stroke-width="6"/><path class="pulse" d="${d}" stroke="var(--navy)" stroke-width="7" stroke-dasharray="10 1100"/>`;
+  `<path d="${d}" stroke="var(--navy)" stroke-width="11"/><path d="${d}" stroke="${orange}" stroke-width="6"/><path class="pulse" d="${d}" stroke="var(--navy)" stroke-width="7" pathLength="1000" stroke-dasharray="32 1100" stroke-dashoffset="32"/>`;
 scene.innerHTML = `
   <g stroke-dasharray="5 6" opacity=".55"><path d="M70 132v339m316-249v361M550 145v350M234 78v154M24 443l395 122 162-89M42 171l192-106 340 105"/></g>
   <g opacity=".8"><path d="M57 460l-18 10m315 99 18-10M48 465l315 99m44-4 163-90m-170 86 13 8m150-98 14 8"/>

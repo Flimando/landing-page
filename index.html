@@ -100,21 +100,27 @@
             <script src="rack.js"></script>
           </div>
           <div class="copy">
-            <h1>Dein Spiel.<br />Dein Server.</h1>
+            <h1>Euer eigener<br />Gameserver</h1>
             <p>
-              Gameserver für dich und deine Crew. Wähle dein Spiel, wir kümmern
-              uns um die Einrichtung.
+              Ihr bringt die Crew mit. Wir richten euren Server ein, passend zu
+              eurer Gruppe und euren Mods.
             </p>
-            <div class="actions">
-              <a class="btn" href="#server"
-                ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-                  <path
-                    d="M8 5h8q5-1 6 11 0 6-6 0H8q-6 6-6 0Q3 4 8 5zM6 10h4M8 8v4m7-1h.1M18 9h.1"
-                  />
-                </svg>
-                Server wählen</a
-              ><a class="textlink" href="#ablauf">So geht’s</a>
+            <div id="picker" hidden>
+              <div class="choice">
+                <select
+                  id="game"
+                  aria-label="Spiel oder Dienst auswählen"
+                ></select>
+                <output for="game" id="price"></output>
+              </div>
+              <div class="actions">
+                <a id="request" class="btn" href="kontakt.html"
+                  >Server anfragen</a
+                >
+                <a id="features" class="textlink" href="#server">Ausstattung</a>
+              </div>
             </div>
+            <a id="fallback" class="btn" href="#server">Server wählen</a>
           </div>
         </section>
         <div class="quick">
@@ -160,16 +166,15 @@
       <svg id="route" aria-hidden="true"><path /></svg>
       <section id="ablauf" class="journey">
         <div class="track">
-          <h2>Vom Klick<br />ins Spiel.</h2>
+          <h2>Vom Klick<br />ins Spiel</h2>
           <a href="#server" class="textlink">Direkt zur Auswahl</a>
         </div>
         <div class="steps">
           <article>
             <h3>Spiel aussuchen</h3>
             <p>
-              Eine neue Welt in Minecraft oder eine Fabrik in Satisfactory?
-              Öffne dein Spiel in der Auswahl und sieh dir Preis und Ausstattung
-              an.
+              Wähle euer Spiel aus. Unter „Ausstattung“ siehst du, was dabei ist
+              und welche Angaben wir für ein Angebot brauchen.
             </p>
           </article>
           <article>
