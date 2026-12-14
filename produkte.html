@@ -1,223 +1,275 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <title>Flimando - Unsere Produkte</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <meta charset="UTF-8">
-    <meta name="description" content="Mieten Sie leistungsstarke Server für Minecraft, Satisfactory und Teamspeak bei Flimando.">
-    <meta name="keywords" content="Minecraft-Server mieten, Satisfactory-Server Hosting, Teamspeak-Server">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Verknüpfung mit dem CSS-Stylesheet -->
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://kit.fontawesome.com/6c87b0699f.js" crossorigin="anonymous"></script>
-    <style>
-        @media (max-width: 768px) {
-            .product-cards {
-                overflow: hidden;
-                white-space: nowrap;
-                display: flex;
-                flex-direction: row;
-                gap: 10px;
-                scroll-snap-type: x mandatory;
-                overflow-x: auto;
-            }
-            .product-card {
-                flex: 0 0 auto;
-                width: 80%;
-                scroll-snap-align: start;
-                margin: 10px;
-            }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gameserver und Preise | Flimando Gamehosting</title>
+    <meta
+      name="description"
+      content="Gameserver, Voice und Hosting von Flimando. Finde deinen Server und sprich direkt mit unserem Team."
+    />
+    <meta name="theme-color" content="#092047" />
+    <link rel="icon" href="favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="fonts/anybody-latin-wdth-normal.woff2"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Zum Inhalt</a>
+    <noscript
+      ><style>
+        @media (max-width: 760px) {
+          header {
+            height: auto;
+            flex-wrap: wrap;
+            padding-block: 1em;
+            justify-content: space-between;
+          }
+          #menu,
+          .art {
+            display: none;
+          }
+          nav {
+            display: flex;
+            position: static;
+            order: 3;
+            flex-wrap: wrap;
+            padding: 0;
+            background: none;
+            margin: 0;
+            gap: 1em;
+          }
+          .copy {
+            padding-bottom: 2em;
+          }
         }
-    </style>
-</head>
-<body>
-    <!-- Navigation -->
+      </style></noscript
+    >
     <header>
-        <nav>
-            <div class="logo">
-                <a href="index.html"><img src="logo.png" alt="Flimando Logo"></a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index">Startseite</a></li>
-                <li><a href="produkte">Produkte</a></li>
-                <li><a href="support">Support & FAQs</a></li>
-                <li><a href="dashboard">Benutzerbereich</a></li>
-                <li><a href="https://panel.flimando.com/">Panel</a></li>
-                <li><a href="kontakt">Kontakt</a></li>
-                <li><a href="impressum">Impressum</a></li>
-                <li><a href="agb">AGB</a></li>
-                <li><a href="datenschutz">Datenschutz</a></li>
-            </ul>
-            <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
+      <a class="brand" href="index.html" aria-label="Flimando Startseite"
+        ><svg viewBox="0 0 50 46" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="40" cy="10" r="8" />
+          <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
+          <g fill="var(--navy)">
+            <ellipse cx="16" cy="20" rx="5" ry="6" />
+            <ellipse cx="34" cy="20" rx="5" ry="6" />
+            <path d="M21 25h8l-4 4z" />
+          </g>
+          <circle cx="17" cy="19" r="1.6" />
+          <circle cx="33" cy="19" r="1.6" />
+          <path
+            fill-rule="evenodd"
+            d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
+          /></svg
+        >flimando</a
+      >
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav id="nav">
+        <a href="produkte.html">Gameserver</a
+        ><a href="index.html#ablauf">So geht’s</a
+        ><a href="support.html">Support</a><a href="kontakt.html">Kontakt</a>
+      </nav>
+      <a class="panel" href="https://panel.flimando.com/"
+        >Panel
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M14 3h7v7M21 3 10 14M10 5H3v16h16v-7" /></svg
+      ></a>
     </header>
-
-    <!-- Hauptinhalt -->
-    <main>
-        <section class="products">
-            <h1>Unsere Server-Angebote</h1>
-            <div class="product-cards">
-                <!-- Minecraft Server -->
-                <div class="product-card">
-                    <h2>Minecraft Server</h2>
-                    <p>Ab 5€ pro Monat</p>
-                    <ul>
-                        <li>Unbegrenzte Slots</li>
-                        <li>Vollständiger FTP-Zugang</li>
-                        <li>DDOS-Schutz</li>
-                    </ul>
-                    <button class="rent-button" data-product="minecraft">Jetzt mieten</button>
-                </div>
-                <!-- Satisfactory Server -->
-                <div class="product-card">
-                    <h2>Satisfactory Server</h2>
-                    <p>Ab 7€ pro Monat</p>
-                    <ul>
-                        <li>Hohe Leistung</li>
-                        <li>Automatische Backups</li>
-                        <li>Mod-Unterstützung</li>
-                    </ul>
-                    <button class="rent-button" data-product="satisfactory">Jetzt mieten</button>
-                </div>
-                <!-- Teamspeak Server -->
-                <div class="product-card">
-                    <h2>Teamspeak Server</h2>
-                    <p>Ab 3€ pro Monat</p>
-                    <ul>
-                        <li>Hohe Audioqualität</li>
-                        <li>24/7 Uptime</li>
-                        <li>Einfache Verwaltung</li>
-                    </ul>
-                    <button class="rent-button" data-product="teamspeak">Jetzt mieten</button>
-                </div>
-                <!-- Weitere Server -->
-                <div class="product-card">
-                    <h2>GTA 5 RP Server</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Hohe Leistung</li>
-                        <li>Automatische Backups</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="gta-server">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Asseto Corsa</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Hohe Leistung</li>
-                        <li>Hohe Details</li>
-                        <li>Mod-Kompatibel</li>
-                    </ul>
-                    <button class="rent-button" data-product="asseto-corsa">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Counter Strike 2</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Integrierter Voicechat</li>
-                        <li>Automatische Backups</li>
-                        <li>Wie viele Hs hat Meerschweinchen!?</li>
-                    </ul>
-                    <button class="rent-button" data-product="counter-strike-2">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Palworld</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Starke Leistung</li>
-                        <li>Hervorangende Qualität</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="palworld">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>RedM</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Hohe Leistung</li>
-                        <li>Automatische Backups</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="redm">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Rust</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Einzigartige Verwaltung</li>
-                        <li>Automatische Backups</li>
-                        <li>Grosser Speicher</li>
-                    </ul>
-                    <button class="rent-button" data-product="rust-autowipe">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Sons of the Forest</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Grose Welt zu, entdecken</li>
-                        <li>Automatische Backups</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="sons-of-the-forest">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>The Forest</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Grose Welt zu, entdecken</li>
-                        <li>Automatische Backups</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="the-forest">Jetzt mieten</button>
-                </div>
-                <div class="product-card">
-                    <h2>Coding</h2>
-                    <p>Ab pro Monat</p>
-                    <ul>
-                        <li>Sprachen wie Python, HTML, Javascript, Java, CSS und viele witere</li>
-                        <li>Automatische Backups</li>
-                        <li>100GB Speicherplatz</li>
-                    </ul>
-                    <button class="rent-button" data-product="coding">Jetzt mieten</button>
-                </div>
-            </div>
-        </section>
+    <main id="main">
+      <section class="catalog" id="server">
+        <h1>Alle Server</h1>
+        <label hidden id="search"
+          >Spiel oder Dienst suchen<input
+            type="search"
+            placeholder="z. B. Minecraft"
+        /></label>
+        <p id="count" role="status"></p>
+        <details id="minecraft" data-product="Minecraft">
+          <summary>Minecraft<small>ab 5 € / Monat</small></summary>
+          <div>
+            <p>
+              Unbegrenzte Slots, FTP-Zugang und DDoS-Schutz. Sag uns, welche
+              Version und welche Mods ihr spielen wollt.
+            </p>
+            <a class="btn" href="kontakt.html?product=minecraft"
+              >Minecraft anfragen</a
+            >
+          </div>
+        </details>
+        <details id="satisfactory" data-product="Satisfactory">
+          <summary>Satisfactory<small>ab 7 € / Monat</small></summary>
+          <div>
+            <p>
+              Automatische Backups und Mod-Unterstützung für eure gemeinsame
+              Fabrik.
+            </p>
+            <a class="btn" href="kontakt.html?product=satisfactory"
+              >Satisfactory anfragen</a
+            >
+          </div>
+        </details>
+        <details id="teamspeak" data-product="TeamSpeak">
+          <summary>TeamSpeak<small>ab 3 € / Monat</small></summary>
+          <div>
+            <p>
+              Ein eigener Sprachserver für eure Gruppe. Wie viele Leute sollen
+              gleichzeitig im Channel sein?
+            </p>
+            <a class="btn" href="kontakt.html?product=teamspeak"
+              >TeamSpeak anfragen</a
+            >
+          </div>
+        </details>
+        <details id="rust-autowipe" data-product="Rust">
+          <summary>Rust<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              Automatische Backups für eure Welt. Gib bei der Anfrage euren
+              gewünschten Wipe-Rhythmus an.
+            </p>
+            <a class="btn" href="kontakt.html?product=rust-autowipe"
+              >Rust anfragen</a
+            >
+          </div>
+        </details>
+        <details id="counter-strike-2" data-product="Counter-Strike 2">
+          <summary>Counter-Strike 2<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              Integrierter Voicechat und automatische Backups für Trainings und
+              Matches.
+            </p>
+            <a class="btn" href="kontakt.html?product=counter-strike-2"
+              >Counter-Strike 2 anfragen</a
+            >
+          </div>
+        </details>
+        <details id="gta-server" data-product="GTA 5 RP">
+          <summary>GTA 5 RP<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              100 GB Speicher und automatische Backups für eure
+              Rollenspiel-Community.
+            </p>
+            <a class="btn" href="kontakt.html?product=gta-server"
+              >GTA 5 RP anfragen</a
+            >
+          </div>
+        </details>
+        <details id="asseto-corsa" data-product="Assetto Corsa">
+          <summary>Assetto Corsa<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              Plane eure nächste Rennserie mit eigenen Strecken und
+              Fahrzeugmods.
+            </p>
+            <a class="btn" href="kontakt.html?product=asseto-corsa"
+              >Assetto Corsa anfragen</a
+            >
+          </div>
+        </details>
+        <details id="palworld" data-product="Palworld">
+          <summary>Palworld<small>Auf Anfrage</small></summary>
+          <div>
+            <p>100 GB Speicher für eure gemeinsame Basis und eure Pals.</p>
+            <a class="btn" href="kontakt.html?product=palworld"
+              >Palworld anfragen</a
+            >
+          </div>
+        </details>
+        <details id="redm" data-product="RedM">
+          <summary>RedM<small>Auf Anfrage</small></summary>
+          <div>
+            <p>100 GB Speicher und automatische Backups für euren RP-Server.</p>
+            <a class="btn" href="kontakt.html?product=redm">RedM anfragen</a>
+          </div>
+        </details>
+        <details id="sons-of-the-forest" data-product="Sons of the Forest">
+          <summary>Sons of the Forest<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              100 GB Speicher und automatische Backups für euren
+              Koop-Spielstand.
+            </p>
+            <a class="btn" href="kontakt.html?product=sons-of-the-forest"
+              >Sons of the Forest anfragen</a
+            >
+          </div>
+        </details>
+        <details id="the-forest" data-product="The Forest">
+          <summary>The Forest<small>Auf Anfrage</small></summary>
+          <div>
+            <p>100 GB Speicher und automatische Backups für eure Insel.</p>
+            <a class="btn" href="kontakt.html?product=the-forest"
+              >The Forest anfragen</a
+            >
+          </div>
+        </details>
+        <details id="coding" data-product="Coding">
+          <summary>Coding<small>Auf Anfrage</small></summary>
+          <div>
+            <p>
+              Hosting für eigene Projekte mit Python, JavaScript oder Java. 100
+              GB Speicher und automatische Backups.
+            </p>
+            <a class="btn" href="kontakt.html?product=coding"
+              >Coding anfragen</a
+            >
+          </div>
+        </details>
+        <a class="more" href="kontakt.html"
+          >Dein Spiel fehlt? Frag uns direkt.</a
+        >
+      </section>
     </main>
-
-    <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-section about">
-                <h3>Flimando Hosting</h3>
-                <p>Flimando ist Ihr zuverlässiger Hosting-Anbieter für leistungsstarke Game-Server.</p>
-            </div>
-            <div class="footer-section links">
-                <h3>Nützliche Links</h3>
-                <ul>
-                    <li><a href="produkte">Produkte</a></li>
-                    <li><a href="support">Support</a></li>
-                    <li><a href="kontakt">Kontakt</a></li>
-                    <li><a href="impressum">Impressum</a></li>
-                </ul>
-            </div>
-            <div class="footer-section social">
-                <h3>Folgen Sie uns</h3>
-                <a href="https://discord.gg/kgJV8tK932" target="_blank"><i class="fab fa-discord" alt="Discord Logo"></i></a>
-                <a href="https://twitter.com/flimando_dach" target="_blank"><i class="fab fa-twitter" alt="Twitter Logo"></i></a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Flimando Game-Hosting. Alle Rechte vorbehalten.</p>
-        </div>
+      <div>
+        <a class="brand" href="index.html" aria-label="Flimando Startseite"
+          ><svg viewBox="0 0 50 46" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" />
+            <circle cx="40" cy="10" r="8" />
+            <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
+            <g fill="var(--navy)">
+              <ellipse cx="16" cy="20" rx="5" ry="6" />
+              <ellipse cx="34" cy="20" rx="5" ry="6" />
+              <path d="M21 25h8l-4 4z" />
+            </g>
+            <circle cx="17" cy="19" r="1.6" />
+            <circle cx="33" cy="19" r="1.6" />
+            <path
+              fill-rule="evenodd"
+              d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
+            /></svg
+          >flimando</a
+        >
+        <p>
+          Flimando Gamehosting ist eine Marke von
+          <a href="https://mndo.dev/">Mando Developing</a>.
+        </p>
+      </div>
+      <div>
+        <a href="produkte.html">Alle Server</a
+        ><a href="https://panel.flimando.com/">Server-Panel</a
+        ><a href="support.html">Support & FAQ</a
+        ><a href="kontakt.html">Kontakt</a>
+      </div>
+      <div>
+        <a href="https://discord.gg/kgJV8tK932">Discord</a
+        ><a href="https://de.trustpilot.com/review/flimando.com">Trustpilot</a
+        ><a href="https://twitter.com/flimando_dach">X / Twitter</a>
+      </div>
+      <div>
+        <a href="impressum.html">Impressum</a
+        ><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a
+        ><a href="security-acknowledgements.html">Security</a>
+      </div>
     </footer>
-
-    <!-- JavaScript-Datei -->
-    <script src="script.js"></script>
-</body>
+  </body>
 </html>

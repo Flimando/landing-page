@@ -1,253 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="description" content="Support und FAQ von Flimando">
-    <meta name="keywords" content="FAQ, Support, Flimando">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ - Flimando Gamehosting</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <!-- FontAwesome für Icons -->
-    <script src="https://kit.fontawesome.com/6c87b0699f.js" crossorigin="anonymous"></script>
-    <!-- JavaScript für interaktive Inhalte -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support und FAQ | Flimando Gamehosting</title>
+    <meta
+      name="description"
+      content="Gameserver, Voice und Hosting von Flimando. Finde deinen Server und sprich direkt mit unserem Team."
+    />
+    <meta name="theme-color" content="#092047" />
+    <link rel="icon" href="favicon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="fonts/anybody-latin-wdth-normal.woff2"
+    />
+    <link rel="stylesheet" href="styles.css" />
     <script defer src="script.js"></script>
-</head>
-<body>
-    <!-- Header-Bereich -->
+  </head>
+  <body>
+    <a href="#main" class="skip">Zum Inhalt</a>
+    <noscript
+      ><style>
+        @media (max-width: 760px) {
+          header {
+            height: auto;
+            flex-wrap: wrap;
+            padding-block: 1em;
+            justify-content: space-between;
+          }
+          #menu,
+          .art {
+            display: none;
+          }
+          nav {
+            display: flex;
+            position: static;
+            order: 3;
+            flex-wrap: wrap;
+            padding: 0;
+            background: none;
+            margin: 0;
+            gap: 1em;
+          }
+          .copy {
+            padding-bottom: 2em;
+          }
+        }
+      </style></noscript
+    >
     <header>
-        <nav>
-            <div class="logo">
-            </div>
-            <ul class="nav-links">
-                <li><a href="index">Startseite</a></li>
-                <li><a href="produkte">Produkte</a></li>
-                <li><a href="support">Support & FAQs</a></li>
-                <li><a href="dashboard">Benutzerbereich</a></li>
-                <li><a href="https://panel.flimando.com/">Panel</a></li>
-                <li><a href="kontakt">Kontakt</a></li>
-                <li><a href="impressum">Impressum</a></li>
-                <li><a href="agb">AGB</a></li>
-                <li><a href="datenschutz">Datenschutz</a></li>
-            </ul>
-            <div class="menu-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
-        <!-- Hero-Sektion -->
-        <div class="header-container">
-            <h1>Haben Sie eine Frage?</h1>
-            <p>Wir haben die Antworten zum Thema Gamehosting!</p>
-        </div>
+      <a class="brand" href="index.html" aria-label="Flimando Startseite"
+        ><svg viewBox="0 0 50 46" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="40" cy="10" r="8" />
+          <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
+          <g fill="var(--navy)">
+            <ellipse cx="16" cy="20" rx="5" ry="6" />
+            <ellipse cx="34" cy="20" rx="5" ry="6" />
+            <path d="M21 25h8l-4 4z" />
+          </g>
+          <circle cx="17" cy="19" r="1.6" />
+          <circle cx="33" cy="19" r="1.6" />
+          <path
+            fill-rule="evenodd"
+            d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
+          /></svg
+        >flimando</a
+      >
+      <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav id="nav">
+        <a href="produkte.html">Gameserver</a
+        ><a href="index.html#ablauf">So geht’s</a
+        ><a href="support.html">Support</a><a href="kontakt.html">Kontakt</a>
+      </nav>
+      <a class="panel" href="https://panel.flimando.com/"
+        >Panel
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+          <path d="M14 3h7v7M21 3 10 14M10 5H3v16h16v-7" /></svg
+      ></a>
     </header>
-
-    <!-- Navigationsbereich für FAQs -->
-    <nav class="faq-navigation">
-        <ul>
-            <li><button id="allgemein" class="faq-category active">Allgemein</button></li>
-            <li><button id="konto" class="faq-category">Konto</button></li>
-            <li><button id="zahlung" class="faq-category">Zahlung</button></li>
-            <li><button id="kontakt" class="faq-category">Kontakt & Support</button></li>
-        </ul>
-    </nav>
-
-    <!-- Hauptinhalt der FAQs -->
-    <main class="faq-content">
-        <!-- Allgemeine FAQs -->
-        <section id="allgemein-section" class="faq-section">
-            <h2>Allgemein</h2>
-            <div class="faq-item">
-                <button class="faq-question">Was ist Gamehosting?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Gamehosting bezieht sich auf das Hosten von Servern, auf denen Multiplayer-Spiele laufen. Diese Server ermöglichen es Spielern, sich zu verbinden und zusammen in einer stabilen Umgebung zu spielen.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Welche Spiele kann ich bei Flimando hosten?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Bei Flimando können Sie eine Vielzahl an Spielen hosten, darunter beliebte Titel wie Minecraft, ARK: Survival Evolved, Rust und viele weitere. Sehen sie <a href="produkte" target="_blank" style="color: #8E44AD;">Produkte</a></p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie lange dauert die Einrichtung eines Game-Servers?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Die Einrichtung eines Game-Servers dauert in der Regel nur wenige Minuten. Nach der Bestellung wird der Server automatisch eingerichtet und steht Ihnen sofort zur Verfügung.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Was bedeutet "99% Uptime-Garantie"?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Normalerweise ist das Panel immer online jedoch kann es auch vorkommen das es zu Problemen von unserer Seite kommen kann. Erfahrungsgemäss sind unsere Server jedoch zu 99% immer Online.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Kontofragen -->
-        <section id="konto-section" class="faq-section" style="display: none;">
-            <h2>Konto</h2>
-            <div class="faq-item">
-                <button class="faq-question">Wie erstelle ich ein Konto?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Aktuell gibt es leider noch keine Möglichkeit sich diesen selber zu erstellen. Sie können jedoch uns kontaktieren und wir können ihnen einen erstellen</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie melde ich mich bei meinem Konto an?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Navigieren sie zu unserem <a href="https://panel.flimando.com" target="_blank" style="color: #8E44AD;">Panel</a> dort werden sie dann aufgefordert sich mit ihren Anmelde-Daten anzumelden.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Ich habe mein Passwort vergessen, was soll ich tun?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Wenn Sie Ihr Passwort vergessen haben, klicken Sie auf 'Passwort vergessen' auf der Anmeldeseite, um es zurückzusetzen. Oder kontaktieren sie einen Admin.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie lösche ich mein Konto bei Flimando?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Kontaktieren sie hierfür bitte ein Administrator, er wird sich dann schnell und sauber um diese Sache Kümmern.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Zahlungsfragen -->
-        <section id="zahlung-section" class="faq-section" style="display: none;">
-            <h2>Zahlung</h2>
-            <div class="faq-item">
-                <button class="faq-question">Welche Zahlungsmethoden werden unterstützt?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Wir unterstützen nur PayPal und Stripe</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Kann ich meine Zahlungsmethode nach der Bestellung ändern?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Ja, Sie können Ihre Zahlungsmethode jederzeit in Ihrem Konto ändern.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie erhalte ich eine Rechnung für meinen Server?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Sie können auf Anfrage eine Rechnung erhalten.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Kontakt & Support -->
-         <section id="kontakt-section" class="faq-section" style="display: none;">
-            <h2>Kontakt & Support</h2>
-            <div class="faq-item">
-                <button class="faq-question">Wie erreiche ich den Kundensupport?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Über den Reiter <a href="kontakt" target="_blank" style="color: #8E44AD;">Kontakt</a> können sie mit uns kontaktaufnehmen. Sonst gibt es auch die Möglichkeit uns über <a href="https://discord.gg/kgJV8tK932" target="_blank" style="color: #8E44AD;">Discord</a> zu erreichen.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie lange dauert es, bis der Support antwortet?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Meistens innerhalb 24 Stunden, wenn jedoch sehr viel los ist kann es auch mal 48h betragen.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Kann ich den Support auch per Telefon kontaktieren?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Ja sie können uns über <a href="https://wa.me/491624399190" target="_blank" style="color: #8E44AD;">Whatsapp</a> erreichen</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Gibt es eine Community, die mir bei meinen Fragen helfen kann?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Sie können unserem <a href="https://discord.gg/kgJV8tK932" target="_blank" style="color: #8E44AD;">Discord</a> beitreten.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Wie erstelle ich ein Support-Ticket?<i class="fas fa-chevron-down"></i></button>
-                <div class="faq-answer">
-                    <p>Es gibt zwei Möglchkeiten. 1. Sie können unserem <a href="https://discord.gg/kgJV8tK932" target="_blank" style="color: #8E44AD">Discord</a> beitreten und dort ein Ticket erstellen. 2. Sie können zum Reiter <a href="kontakt.html" target="_blank" style="color: #8E44AD;">Kontakt</a> navigieren und dort ihre Angelegenheit uns mitteilen</p>
-                </div>
-            </div>
-         </section>
-        <!-- Weitere Sektionen können hier hinzugefügt werden -->
+    <main id="main">
+      <section class="faq">
+        <h1>Support</h1>
+        <p>
+          Hilfe beim Start oder im laufenden Spiel?
+          <a href="kontakt.html">Schreib uns</a> oder komm auf
+          <a href="https://discord.gg/kgJV8tK932">Discord</a>.
+        </p>
+        <details>
+          <summary>Wie komme ich an meinen Server?</summary>
+          <p>
+            Wähle dein Spiel aus und schick uns eine Anfrage. Wir klären die
+            Ausstattung und den Preis mit dir. Nach der Bestellung richten wir
+            deinen Zugang ein.
+          </p>
+        </details>
+        <details>
+          <summary>Kann ich meine Welt mitbringen?</summary>
+          <p>
+            Schreib uns, welches Spiel, welche Version und welche Mods du nutzt.
+            Wir klären mit dir, wie du deinen Spielstand übertragen kannst.
+          </p>
+        </details>
+        <details>
+          <summary>Wie erreiche ich den Support?</summary>
+          <p>
+            Melde dich über unser
+            <a href="kontakt.html">Kontaktformular</a> oder erstelle ein Ticket
+            auf <a href="https://discord.gg/kgJV8tK932">Discord</a>. Der Support
+            ist kostenlos.
+          </p>
+        </details>
+        <details>
+          <summary>Wie melde ich mich an?</summary>
+          <p>
+            Mit deinen Zugangsdaten im
+            <a href="https://panel.flimando.com/">Server-Panel</a>. Für ein
+            neues Konto wende dich bitte an uns.
+          </p>
+        </details>
+        <details>
+          <summary>Ich habe mein Passwort vergessen. Was jetzt?</summary>
+          <p>
+            Nutze „Passwort vergessen“ auf der
+            <a href="https://panel.flimando.com/">Anmeldeseite</a>. Wenn das
+            nicht klappt, schreib dem Support.
+          </p>
+        </details>
+        <details>
+          <summary>Wie lösche ich mein Konto?</summary>
+          <p>
+            Schreib uns über das Kontaktformular von deiner hinterlegten
+            E-Mail-Adresse.
+          </p>
+        </details>
+        <details>
+          <summary>Wie kann ich bezahlen?</summary>
+          <p>
+            Über PayPal oder Stripe. Deine Zahlungsart kannst du im Konto
+            ändern. Eine Rechnung erhältst du auf Anfrage.
+          </p>
+        </details>
+        <details>
+          <summary>Wie kann ich euch sonst erreichen?</summary>
+          <p>
+            Du erreichst uns auch per
+            <a href="https://wa.me/491624399190">WhatsApp</a> oder per E-Mail an
+            <a href="mailto:support@flimando.com">support@flimando.com</a>.
+          </p>
+        </details>
+      </section>
     </main>
-
-    <!-- Footer -->
     <footer>
-        <div class="footer-content">
-            <div class="footer-section about">
-                <h3>Flimando Hosting</h3>
-                <p>Flimando ist Ihr zuverlässiger Hosting-Anbieter für leistungsstarke Game-Server.</p>
-            </div>
-            <div class="footer-section links">
-                <h3>Nützliche Links</h3>
-                <ul>
-                    <li><a href="produkte">Produkte</a></li>
-                    <li><a href="support">Support</a></li>
-                    <li><a href="kontakt">Kontakt</a></li>
-                    <li><a href="impressum">Impressum</a></li>
-                </ul>
-            </div>
-            <div class="footer-section social">
-                <h3>Folgen Sie uns</h3>
-                <a href="https://discord.gg/kgJV8tK932" target="_blank"><i class="fab fa-discord" alt="Discord Logo"></i></a>
-                <a href="https://twitter.com/flimando_dach" target="_blank"><i class="fab fa-twitter" alt="Twitter Logo"></i></a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 Flimando Game-Hosting. Alle Rechte vorbehalten.</p>
-        </div>
+      <div>
+        <a class="brand" href="index.html" aria-label="Flimando Startseite"
+          ><svg viewBox="0 0 50 46" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" />
+            <circle cx="40" cy="10" r="8" />
+            <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
+            <g fill="var(--navy)">
+              <ellipse cx="16" cy="20" rx="5" ry="6" />
+              <ellipse cx="34" cy="20" rx="5" ry="6" />
+              <path d="M21 25h8l-4 4z" />
+            </g>
+            <circle cx="17" cy="19" r="1.6" />
+            <circle cx="33" cy="19" r="1.6" />
+            <path
+              fill-rule="evenodd"
+              d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
+            /></svg
+          >flimando</a
+        >
+        <p>
+          Flimando Gamehosting ist eine Marke von
+          <a href="https://mndo.dev/">Mando Developing</a>.
+        </p>
+      </div>
+      <div>
+        <a href="produkte.html">Alle Server</a
+        ><a href="https://panel.flimando.com/">Server-Panel</a
+        ><a href="support.html">Support & FAQ</a
+        ><a href="kontakt.html">Kontakt</a>
+      </div>
+      <div>
+        <a href="https://discord.gg/kgJV8tK932">Discord</a
+        ><a href="https://de.trustpilot.com/review/flimando.com">Trustpilot</a
+        ><a href="https://twitter.com/flimando_dach">X / Twitter</a>
+      </div>
+      <div>
+        <a href="impressum.html">Impressum</a
+        ><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a
+        ><a href="security-acknowledgements.html">Security</a>
+      </div>
     </footer>
-
-    <!-- JavaScript für interaktive FAQs -->
-    <script>
-        // Navigation zwischen FAQ-Kategorien
-        const categories = document.querySelectorAll('.faq-category');
-        const sections = document.querySelectorAll('.faq-section');
-
-        categories.forEach(category => {
-            category.addEventListener('click', () => {
-                // Entferne die Klasse 'active' von allen Kategorien
-                categories.forEach(cat => cat.classList.remove('active'));
-                // Füge die Klasse 'active' zur ausgewählten Kategorie hinzu
-                category.classList.add('active');
-
-                // Blende alle Sektionen aus
-                sections.forEach(section => section.style.display = 'none');
-
-                // Zeige die entsprechende Sektion an
-                const targetSection = document.getElementById(`${category.id}-section`);
-                targetSection.style.display = 'block';
-            });
-        });
-
-        // Standardmäßig die erste Kategorie anzeigen
-        document.getElementById('allgemein-section').style.display = 'block';
-
-        // Interaktives Aufklappen der FAQ-Fragen
-        const faqQuestions = document.querySelectorAll('.faq-question');
-
-        faqQuestions.forEach(question => {
-            question.addEventListener('click', () => {
-                const faqItem = question.parentElement;
-                const answer = question.nextElementSibling;
-
-                // Toggle der aktiven Klasse
-                faqItem.classList.toggle('active');
-
-                // Animation für das Aufklappen der Antwort
-                if (faqItem.classList.contains('active')) {
-                    answer.style.maxHeight = answer.scrollHeight + 'px';
-                    question.querySelector('i').classList.remove('fa-chevron-down');
-                    question.querySelector('i').classList.add('fa-chevron-up');
-                } else {
-                    answer.style.maxHeight = null;
-                    question.querySelector('i').classList.remove('fa-chevron-up');
-                    question.querySelector('i').classList.add('fa-chevron-down');
-                }
-            });
-        });
-    </script>
-</body>
+  </body>
 </html>

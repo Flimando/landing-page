@@ -1,61 +1,13 @@
-# Flimando Website
+# Flimando Gamehosting
 
-Welcome to the Flimando Website repository! This repository contains all the files we use for the official Flimando homepage, including HTML, CSS, JavaScript, PHP files, and additional assets.
+Statische deutsche Website mit PHP-Kontaktformular. Kein Frontend-Build nötig.
 
-## Table of Contents
+Für die lokale Vorschau im Repository `php -S 127.0.0.1:8080` starten. Im Webserver die HTML-Dateien, Styles, Skripte und Fonts aus dem Projektstamm ausliefern und PHP für `send_message.php` aktivieren. Vor dem Livegang den Mailtransport mit der Absenderadresse support@flimando.com prüfen.
 
-- Overview
-- Folder Structure
-- Contributing
-- License
----
+- `index.html` zeigt die Schnellauswahl und die ersten fünf Angebote.
+- `produkte.html` enthält den vollständigen Katalog. Produkt-IDs in beiden Seiten und der Namensliste in `script.js` synchron halten. Alte Dashboard-Links verwenden diese IDs weiterhin.
+- `kontakt.html?product=minecraft` füllt eine unverbindliche Anfrage vor. Das Formular löst keine Bestellung aus.
+- `rack.js` zeichnet das Rack mit SVG. `styles.css` enthält Planraster, Schriftachsen und Bewegungsregeln. Beide Schriftfamilien werden lokal unter den Lizenzen in `fonts/` ausgeliefert.
+- `server.js` ist ein historischer API-Prototyp und für den Webauftritt nicht erforderlich.
 
-## Overview
-
-Flimando is a hosting platform for game servers. Our website provides detailed information about our products, services, and contact information for support.
-
----
-
-## Folder Structure
-
-```
-/
-├── README.md           # That are you reading right now
-├── agb.html            # Terms and Conditions page
-├── dashboard.html      # Outdated dashboard page
-├── datenschutz.html    # Our data privacy page
-├── favicon.png         # Favicon file
-├── hero.webp           # Background image
-├── impressum.html      # Impress page
-├── index.html          # Homepage
-├── kontakt.html        # Contact information page
-├── logo.png            # Logo file
-├── produkte.html       # Product listing page
-├── robots.txt          # Robots exclusion file
-├── script.js           # JavaScript for interactive elements
-├── security[...].html  # The php script for sending contact mails
-├── send_message.php    # Acknowledgements for security vulnerabilities
-├── server.js           # Parser for API
-├── styles.css          # Stylesheet for the website
-├── support.html        # Our FAQ
-├── tp.widget[...].js   # Dynamical widget loader
-\
-```
----
-
-
-## Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch for your feature/bug fix.
-3. Commit your changes with clear commit messages.
-4. Push to your forked repository.
-5. Create a Pull Request on this repository.
-
----
-
-## License
-
-This project is licensed under the MIT License.
+Zum Prüfen Spiel direkt und über die Suche wählen, Formulareingaben bei Versandfehler kontrollieren und Navigation mit Tastatur, schmalem Bildschirm und reduzierter Bewegung ausprobieren.
