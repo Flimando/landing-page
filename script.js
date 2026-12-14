@@ -54,7 +54,8 @@ window.addEventListener("hashchange", () => openProduct(location.hash));
 openProduct(location.hash);
 
 // Preserve product links from the former dashboard.
-const slug = new URLSearchParams(location.search).get("product");
+const params = new URLSearchParams(location.search);
+const slug = params.get("product");
 const names = {
   minecraft: "Minecraft",
   satisfactory: "Satisfactory",
@@ -77,10 +78,18 @@ if (Object.hasOwn(names, slug)) {
     document.querySelector(".contact h1").textContent =
       names[slug] + " anfragen";
     form.querySelector("button").textContent = "Anfrage senden";
+    const config = pricing.read(slug, params);
+    const summary = pricing.specs(config) + " für " + pricing.monthly(config);
+    document.querySelector(".contact p").textContent =
+      summary + ". Deine Anfrage ist unverbindlich.";
     form.elements.message.defaultValue =
-      "Hallo Flimando,\n\nich interessiere mich für " +
+      "Hallo Flimando,\n\nbitte schickt mir ein Angebot für " +
       names[slug] +
-      "-Hosting. Bitte schickt mir ein Angebot.\n\nWeitere Angaben zum Projekt:\n";
+      " mit folgender Ausstattung:\n" +
+      pricing.specs(config) +
+      "\nBerechneter Monatspreis: " +
+      pricing.monthly(config) +
+      "\n\nWeitere Angaben zum Projekt:\n";
   }
 }
 
@@ -109,6 +118,56 @@ if (form)
     }
   });
 
+// Keep each product's draft independent when switching games.
+const drafts = new Map();
+if (products.length && Object.hasOwn(names, slug))
+  drafts.set(slug, pricing.read(slug, params));
+const configuration = (id) => drafts.get(id) ?? pricing.initial(id);
+const game = document.querySelector("#game");
+function present(id, scope) {
+  const config = configuration(id);
+  const isHero = scope.id === "picker";
+  if (isHero) {
+    const local = products.some((item) => item.id === id);
+    scope.querySelector("#features").href =
+      (local ? "" : pricing.link(id, config, "produkte.html")) + "#" + id;
+  }
+  scope.querySelector(isHero ? "#price" : "small").textContent =
+    pricing.monthly(config);
+  scope.querySelector(isHero ? "#request" : "a.btn").href = pricing.link(
+    id,
+    config,
+  );
+  scope.querySelector(isHero ? "#specs" : ".specs").textContent =
+    pricing.specs(config);
+}
+if (products.length) {
+  const configure = createCalculator(names, (id, config) => {
+    drafts.set(id, config);
+    const row = products.find((product) => product.id === id);
+    if (row) present(id, row);
+    if (game?.value === id) present(id, document.querySelector("#picker"));
+  });
+  for (const product of products) {
+    const info = document.createElement("span");
+    info.className = "config-line";
+    info.innerHTML =
+      '<span class="specs"></span><button type="button" class="adjust textlink">Preis anpassen</button>';
+    product.querySelector("p").append(info);
+    info
+      .querySelector("button")
+      .addEventListener("click", () =>
+        configure(product.id, configuration(product.id)),
+      );
+    present(product.id, product);
+  }
+  document
+    .querySelector("#customize")
+    ?.addEventListener("click", () =>
+      configure(game.value, configuration(game.value)),
+    );
+}
+
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const drawing = document.querySelector("#rack");
 if (drawing) {
@@ -119,8 +178,6 @@ if (drawing) {
       });
   });
   const picker = document.querySelector("#picker");
-  const game = document.querySelector("#game");
-  const price = document.querySelector("#price");
   const request = document.querySelector("#request");
   const features = document.querySelector("#features");
   const shortcuts = [...document.querySelectorAll('.quick a[href^="#"]')];
@@ -130,12 +187,9 @@ if (drawing) {
 
   function selectGame(id, animate = false) {
     game.value = id;
-    const product = products.find((item) => item.id === id);
-    price.textContent =
-      product?.querySelector("small").textContent ?? "Auf Anfrage";
-    request.href = "kontakt.html?product=" + id;
+    present(id, picker);
     request.setAttribute("aria-label", "Server anfragen für " + names[id]);
-    features.href = (product ? "" : "produkte.html") + "#" + id;
+
     for (const link of shortcuts) {
       if (link.hash === "#" + id) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");

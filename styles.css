@@ -893,3 +893,185 @@ footer p {
     font-size: 9.6vw;
   }
 }
+
+/* The same configuration is shown beside the game and in its catalog row. */
+.config-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+#picker .config-line {
+  margin: -4px 0 20px;
+}
+.adjust,
+.reset,
+.close {
+  border: none;
+  padding: 0;
+  background: none;
+  font-weight: 600;
+}
+.adjust {
+  padding-block: 4px;
+}
+#picker .adjust {
+  color: var(--signal);
+}
+body:has(.calculator[open]) {
+  overflow: hidden;
+}
+.calculator {
+  width: min(600px, calc(100% - 24px));
+  max-width: none;
+  max-height: 94dvh;
+  background: var(--navy);
+  color: var(--paper);
+  border: 1px solid #90a8cb;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: contain;
+}
+.calculator::backdrop {
+  background: #04122acf;
+}
+.calculator form {
+  padding: 28px;
+  background: var(--navy);
+}
+.calc-head,
+.priority,
+.calc-total,
+.packages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.calc-head,
+.calc-total {
+  justify-content: space-between;
+}
+.calc-head h2 {
+  font-size: clamp(1.45rem, 5vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.close {
+  font: 400 2rem/1 Plex;
+  min-width: 40px;
+  height: 40px;
+}
+.calculator p {
+  font-size: 0.92rem;
+  margin: 12px 0 20px;
+}
+.packages {
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.packages button {
+  flex: 1;
+  background: var(--blue);
+  border: 1px solid var(--line);
+  padding: 12px 4px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.packages button:hover {
+  border-color: var(--signal);
+}
+.packages button[aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--navy);
+}
+.packages span,
+.resource small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85em;
+}
+.resource {
+  display: grid;
+  grid-template-columns: 1fr 104px minmax(100px, auto);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.resource input {
+  margin: 0;
+  padding: 8px;
+  background: var(--blue);
+  text-align: center;
+}
+.resource input:invalid {
+  border-color: var(--signal);
+}
+.resource small {
+  color: #b9cce6;
+}
+.resource [data-cost] {
+  text-align: right;
+}
+.priority {
+  cursor: pointer;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.priority input {
+  margin: 0;
+  accent-color: var(--signal);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.priority span {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.calc-total {
+  padding: 16px 0;
+}
+.calc-total output {
+  font: 700 clamp(1.3rem, 4vw, 2rem) Anybody;
+  color: var(--signal);
+}
+@media (max-width: 540px) {
+  .calculator form {
+    padding: 16px;
+    font-size: 0.86rem;
+  }
+  .calculator p {
+    font-size: 0.84rem;
+    margin: 8px 0 16px;
+  }
+  .resource {
+    grid-template-columns: 1fr 72px 80px;
+    gap: 4px;
+    padding-block: 8px;
+  }
+  .resource input {
+    font-size: 16px;
+    padding: 8px 2px;
+  }
+  .packages {
+    gap: 4px;
+  }
+  .packages button {
+    font-size: 0.8rem;
+  }
+  .priority {
+    gap: 6px;
+  }
+  .calculator .actions {
+    gap: 12px;
+    font-size: 0.83rem;
+  }
+  .config-line {
+    font-size: 0.84rem;
+    gap: 4px 12px;
+  }
+}

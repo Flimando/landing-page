@@ -18,6 +18,7 @@
       href="fonts/anybody-latin-wdth-normal.woff2"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="pricing.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
@@ -85,6 +86,10 @@
     <main id="main">
       <section class="catalog" id="server">
         <h1>Alle Server</h1>
+        <p>
+          Die Monatspreise beziehen sich auf die angezeigte Ausstattung. Ändere
+          das Paket oder stelle vCores, RAM und SSD selbst ein.
+        </p>
         <label hidden id="search"
           >Spiel oder Dienst suchen<input
             type="search"
@@ -92,11 +97,11 @@
         /></label>
         <p id="count" role="status"></p>
         <details id="minecraft" data-product="Minecraft">
-          <summary>Minecraft<small>ab 5 € / Monat</small></summary>
+          <summary>Minecraft<small>Individuelles Angebot</small></summary>
           <div>
             <p>
-              Unbegrenzte Slots, FTP-Zugang und DDoS-Schutz. Sag uns, welche
-              Version und welche Mods ihr spielen wollt.
+              Unbegrenzte Slots und FTP-Zugang. Sag uns, welche Version und
+              welche Mods ihr spielen wollt.
             </p>
             <a class="btn" href="kontakt.html?product=minecraft"
               >Minecraft anfragen</a
@@ -104,7 +109,7 @@
           </div>
         </details>
         <details id="satisfactory" data-product="Satisfactory">
-          <summary>Satisfactory<small>ab 7 € / Monat</small></summary>
+          <summary>Satisfactory<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Automatische Backups und Mod-Unterstützung für eure gemeinsame
@@ -116,7 +121,7 @@
           </div>
         </details>
         <details id="teamspeak" data-product="TeamSpeak">
-          <summary>TeamSpeak<small>ab 3 € / Monat</small></summary>
+          <summary>TeamSpeak<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Ein eigener Sprachserver für eure Gruppe. Wie viele Leute sollen
@@ -128,7 +133,7 @@
           </div>
         </details>
         <details id="rust-autowipe" data-product="Rust">
-          <summary>Rust<small>Auf Anfrage</small></summary>
+          <summary>Rust<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Automatische Backups für eure Welt. Gib bei der Anfrage euren
@@ -140,7 +145,9 @@
           </div>
         </details>
         <details id="counter-strike-2" data-product="Counter-Strike 2">
-          <summary>Counter-Strike 2<small>Auf Anfrage</small></summary>
+          <summary>
+            Counter-Strike 2<small>Individuelles Angebot</small>
+          </summary>
           <div>
             <p>
               Integrierter Voicechat und automatische Backups für Trainings und
@@ -152,19 +159,16 @@
           </div>
         </details>
         <details id="gta-server" data-product="GTA 5 RP">
-          <summary>GTA 5 RP<small>Auf Anfrage</small></summary>
+          <summary>GTA 5 RP<small>Individuelles Angebot</small></summary>
           <div>
-            <p>
-              100 GB Speicher und automatische Backups für eure
-              Rollenspiel-Community.
-            </p>
+            <p>Automatische Backups für eure Rollenspiel-Community.</p>
             <a class="btn" href="kontakt.html?product=gta-server"
               >GTA 5 RP anfragen</a
             >
           </div>
         </details>
         <details id="asseto-corsa" data-product="Assetto Corsa">
-          <summary>Assetto Corsa<small>Auf Anfrage</small></summary>
+          <summary>Assetto Corsa<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Plane eure nächste Rennserie mit eigenen Strecken und
@@ -176,48 +180,49 @@
           </div>
         </details>
         <details id="palworld" data-product="Palworld">
-          <summary>Palworld<small>Auf Anfrage</small></summary>
+          <summary>Palworld<small>Individuelles Angebot</small></summary>
           <div>
-            <p>100 GB Speicher für eure gemeinsame Basis und eure Pals.</p>
+            <p>
+              Spielt gemeinsam auf eurer eigenen Insel und baut eure Basis aus.
+            </p>
             <a class="btn" href="kontakt.html?product=palworld"
               >Palworld anfragen</a
             >
           </div>
         </details>
         <details id="redm" data-product="RedM">
-          <summary>RedM<small>Auf Anfrage</small></summary>
+          <summary>RedM<small>Individuelles Angebot</small></summary>
           <div>
-            <p>100 GB Speicher und automatische Backups für euren RP-Server.</p>
+            <p>Automatische Backups für euren RP-Server.</p>
             <a class="btn" href="kontakt.html?product=redm">RedM anfragen</a>
           </div>
         </details>
         <details id="sons-of-the-forest" data-product="Sons of the Forest">
-          <summary>Sons of the Forest<small>Auf Anfrage</small></summary>
+          <summary>
+            Sons of the Forest<small>Individuelles Angebot</small>
+          </summary>
           <div>
-            <p>
-              100 GB Speicher und automatische Backups für euren
-              Koop-Spielstand.
-            </p>
+            <p>Automatische Backups für euren Koop-Spielstand.</p>
             <a class="btn" href="kontakt.html?product=sons-of-the-forest"
               >Sons of the Forest anfragen</a
             >
           </div>
         </details>
         <details id="the-forest" data-product="The Forest">
-          <summary>The Forest<small>Auf Anfrage</small></summary>
+          <summary>The Forest<small>Individuelles Angebot</small></summary>
           <div>
-            <p>100 GB Speicher und automatische Backups für eure Insel.</p>
+            <p>Automatische Backups für eure Insel.</p>
             <a class="btn" href="kontakt.html?product=the-forest"
               >The Forest anfragen</a
             >
           </div>
         </details>
         <details id="coding" data-product="Coding">
-          <summary>Coding<small>Auf Anfrage</small></summary>
+          <summary>Coding<small>Individuelles Angebot</small></summary>
           <div>
             <p>
-              Hosting für eigene Projekte mit Python, JavaScript oder Java. 100
-              GB Speicher und automatische Backups.
+              Hosting für eigene Projekte mit Python, JavaScript oder Java.
+              Automatische Backups.
             </p>
             <a class="btn" href="kontakt.html?product=coding"
               >Coding anfragen</a

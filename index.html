@@ -18,6 +18,7 @@
       href="fonts/anybody-latin-wdth-normal.woff2"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="pricing.js"></script>
     <script defer src="script.js"></script>
   </head>
   <body>
@@ -113,6 +114,12 @@
                 ></select>
                 <output for="game" id="price"></output>
               </div>
+              <div class="config-line">
+                <span id="specs"></span>
+                <button type="button" class="adjust textlink" id="customize">
+                  Preis anpassen
+                </button>
+              </div>
               <div class="actions">
                 <a id="request" class="btn" href="kontakt.html"
                   >Server anfragen</a
@@ -173,8 +180,9 @@
           <article>
             <h3>Spiel aussuchen</h3>
             <p>
-              Wähle euer Spiel aus. Unter „Ausstattung“ siehst du, was dabei ist
-              und welche Angaben wir für ein Angebot brauchen.
+              Wähle euer Spiel aus. Du siehst sofort eine Beispielkonfiguration
+              mit Monatspreis. Unter „Preis anpassen“ kannst du die Leistung
+              ändern.
             </p>
           </article>
           <article>
@@ -197,11 +205,11 @@
       <section class="catalog" id="server">
         <h2>Server wählen</h2>
         <details id="minecraft" data-product="Minecraft">
-          <summary>Minecraft<small>ab 5 € / Monat</small></summary>
+          <summary>Minecraft<small>Individuelles Angebot</small></summary>
           <div>
             <p>
-              Unbegrenzte Slots, FTP-Zugang und DDoS-Schutz. Sag uns, welche
-              Version und welche Mods ihr spielen wollt.
+              Unbegrenzte Slots und FTP-Zugang. Sag uns, welche Version und
+              welche Mods ihr spielen wollt.
             </p>
             <a class="btn" href="kontakt.html?product=minecraft"
               >Minecraft anfragen</a
@@ -209,7 +217,7 @@
           </div>
         </details>
         <details id="satisfactory" data-product="Satisfactory">
-          <summary>Satisfactory<small>ab 7 € / Monat</small></summary>
+          <summary>Satisfactory<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Automatische Backups und Mod-Unterstützung für eure gemeinsame
@@ -221,7 +229,7 @@
           </div>
         </details>
         <details id="teamspeak" data-product="TeamSpeak">
-          <summary>TeamSpeak<small>ab 3 € / Monat</small></summary>
+          <summary>TeamSpeak<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Ein eigener Sprachserver für eure Gruppe. Wie viele Leute sollen
@@ -233,7 +241,7 @@
           </div>
         </details>
         <details id="rust-autowipe" data-product="Rust">
-          <summary>Rust<small>Auf Anfrage</small></summary>
+          <summary>Rust<small>Individuelles Angebot</small></summary>
           <div>
             <p>
               Automatische Backups für eure Welt. Gib bei der Anfrage euren
@@ -245,7 +253,9 @@
           </div>
         </details>
         <details id="counter-strike-2" data-product="Counter-Strike 2">
-          <summary>Counter-Strike 2<small>Auf Anfrage</small></summary>
+          <summary>
+            Counter-Strike 2<small>Individuelles Angebot</small>
+          </summary>
           <div>
             <p>
               Integrierter Voicechat und automatische Backups für Trainings und
@@ -280,8 +290,9 @@
           <p>
             Melde dich über unser
             <a href="kontakt.html">Kontaktformular</a> oder erstelle ein Ticket
-            auf <a href="https://discord.gg/kgJV8tK932">Discord</a>. Der Support
-            ist kostenlos.
+            auf <a href="https://discord.gg/kgJV8tK932">Discord</a>. Der
+            reguläre Support ist kostenlos. Optional gibt es Prioritäts-Support
+            für 5,00 € im Monat.
           </p>
         </details>
         <a class="more" href="support.html">Alle Fragen und Antworten</a>
