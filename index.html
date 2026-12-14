@@ -1,344 +1,47 @@
 <!doctype html>
 <html lang="de">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gameserver für deine Crew | Flimando Gamehosting</title>
-    <meta
-      name="description"
-      content="Gameserver, Voice und Hosting von Flimando. Finde deinen Server und sprich direkt mit unserem Team."
-    />
     <meta name="theme-color" content="#092047" />
-    <link rel="icon" href="favicon.png" />
+    <link rel="icon" href="/favicon.png" />
     <link
       rel="preload"
+      href="/fonts/anybody-latin-wdth-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
-      href="fonts/anybody-latin-wdth-normal.woff2"
     />
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="pricing.js"></script>
-    <script defer src="script.js"></script>
-  </head>
-  <body>
-    <a href="#main" class="skip">Zum Inhalt</a>
+    <link
+      rel="preload"
+      href="/fonts/ibm-plex-sans-latin-wdth-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <noscript
       ><style>
-        @media (max-width: 760px) {
-          header {
-            height: auto;
-            flex-wrap: wrap;
-            padding-block: 1em;
-            justify-content: space-between;
-          }
-          #menu,
-          .art {
-            display: none;
-          }
-          nav {
-            display: flex;
-            position: static;
-            order: 3;
-            flex-wrap: wrap;
-            padding: 0;
-            background: none;
-            margin: 0;
-            gap: 1em;
-          }
-          .copy {
-            padding-bottom: 2em;
-          }
+        .js-only {
+          display: none !important;
+        }
+        header nav {
+          display: flex !important;
+          position: static !important;
+          order: 3;
+          gap: 12px;
+          width: 100%;
+          flex-wrap: wrap;
+        }
+        header {
+          height: auto !important;
+          padding-block: 16px;
+          flex-wrap: wrap;
         }
       </style></noscript
     >
-    <header>
-      <a class="brand" href="index.html" aria-label="Flimando Startseite"
-        ><svg viewBox="0 0 50 46" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" />
-          <circle cx="40" cy="10" r="8" />
-          <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
-          <g fill="var(--navy)">
-            <ellipse cx="16" cy="20" rx="5" ry="6" />
-            <ellipse cx="34" cy="20" rx="5" ry="6" />
-            <path d="M21 25h8l-4 4z" />
-          </g>
-          <circle cx="17" cy="19" r="1.6" />
-          <circle cx="33" cy="19" r="1.6" />
-          <path
-            fill-rule="evenodd"
-            d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
-          /></svg
-        >flimando</a
-      >
-      <button id="menu" aria-expanded="false" aria-controls="nav">Menü</button>
-      <nav id="nav">
-        <a href="produkte.html">Gameserver</a
-        ><a href="index.html#ablauf">So geht’s</a
-        ><a href="support.html">Support</a><a href="kontakt.html">Kontakt</a>
-      </nav>
-      <a class="panel" href="https://panel.flimando.com/"
-        >Panel
-        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-          <path d="M14 3h7v7M21 3 10 14M10 5H3v16h16v-7" /></svg
-      ></a>
-    </header>
-    <main id="main">
-      <div class="sheet">
-        <div class="coords" aria-hidden="true">
-          <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span
-          ><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span
-          ><span>K</span><span>L</span>
-        </div>
-        <section class="hero">
-          <div class="art">
-            <svg
-              id="rack"
-              viewBox="0 0 620 602"
-              aria-label="Vier vernetzte Server mit Gamecontroller"
-              role="img"
-            ></svg>
-            <script src="rack.js"></script>
-          </div>
-          <div class="copy">
-            <h1>Euer eigener<br />Gameserver</h1>
-            <p>
-              Ihr bringt die Crew mit. Wir richten euren Server ein, passend zu
-              eurer Gruppe und euren Mods.
-            </p>
-            <div id="picker" hidden>
-              <div class="choice">
-                <select
-                  id="game"
-                  aria-label="Spiel oder Dienst auswählen"
-                ></select>
-                <output for="game" id="price"></output>
-              </div>
-              <div class="config-line">
-                <span id="specs"></span>
-                <button type="button" class="adjust textlink" id="customize">
-                  Preis anpassen
-                </button>
-              </div>
-              <div class="actions">
-                <a id="request" class="btn" href="kontakt.html"
-                  >Server anfragen</a
-                >
-                <a id="features" class="textlink" href="#server">Ausstattung</a>
-              </div>
-            </div>
-            <a id="fallback" class="btn" href="#server">Server wählen</a>
-          </div>
-        </section>
-        <div class="quick">
-          <a href="#minecraft"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12 2 22 7v11l-10 5-10-5V7z M2 7l10 5 10-5M12 12v11M2 11l4 2v3l3 1v-3l3 2 5-3v2l2-1v-2l3-1"
-              /></svg
-            >Minecraft</a
-          ><a href="#satisfactory"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M2 21V10l7-4v5l7-4v5h1l1-10h3l1 19z M6 16h1m4 0h1m4 0h1"
-              /></svg
-            >Satisfactory</a
-          ><a href="#teamspeak"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M3 16v-5a9 9 0 0 1 18 0v5M3 12h4v7H5a2 2 0 0 1-2-2z M21 12h-4v7h2a2 2 0 0 0 2-2z M19 19q0 3-6 3h-2"
-              /></svg
-            >TeamSpeak</a
-          ><a href="#rust-autowipe"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12 2v7m-2-7h4M6 4l4 6M2 13h7m-7-2v4m2 3 6-4m3 8v-7m-2 7h4m3-2-4-6m8-3h-7m7-2v4m-2-7-6 4 M10 10h4v4h-4z"
-              /></svg
-            >Rust</a
-          ><a href="#counter-strike-2"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M1 12h6m10 0h6M12 1v6m0 10v6m0-11h.2"
-              /></svg
-            ><span>Counter-Strike&nbsp;2</span></a
-          ><a href="produkte.html"
-            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
-              <path
-                d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
-              /></svg
-            >Alle Server</a
-          >
-        </div>
-      </div>
-      <svg id="route" aria-hidden="true"><path /></svg>
-      <section id="ablauf" class="journey">
-        <div class="track">
-          <h2>Vom Klick<br />ins Spiel</h2>
-          <a href="#server" class="textlink">Direkt zur Auswahl</a>
-        </div>
-        <div class="steps">
-          <article>
-            <h3>Spiel aussuchen</h3>
-            <p>
-              Wähle euer Spiel aus. Du siehst sofort eine Beispielkonfiguration
-              mit Monatspreis. Unter „Preis anpassen“ kannst du die Leistung
-              ändern.
-            </p>
-          </article>
-          <article>
-            <h3>Server anfragen</h3>
-            <p>
-              Sag uns, wie viele ihr seid und welche Mods ihr braucht. Wir
-              stimmen Leistung und Kosten mit dir ab.
-            </p>
-          </article>
-          <article>
-            <h3>Crew einladen</h3>
-            <p>
-              Nach deiner Bestellung richten wir den Server ein. Im Panel
-              verwaltest du ihn selbst. Teile die Adresse mit deiner Crew und
-              legt los.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section class="catalog" id="server">
-        <h2>Server wählen</h2>
-        <details id="minecraft" data-product="Minecraft">
-          <summary>Minecraft<small>Individuelles Angebot</small></summary>
-          <div>
-            <p>
-              Unbegrenzte Slots und FTP-Zugang. Sag uns, welche Version und
-              welche Mods ihr spielen wollt.
-            </p>
-            <a class="btn" href="kontakt.html?product=minecraft"
-              >Minecraft anfragen</a
-            >
-          </div>
-        </details>
-        <details id="satisfactory" data-product="Satisfactory">
-          <summary>Satisfactory<small>Individuelles Angebot</small></summary>
-          <div>
-            <p>
-              Automatische Backups und Mod-Unterstützung für eure gemeinsame
-              Fabrik.
-            </p>
-            <a class="btn" href="kontakt.html?product=satisfactory"
-              >Satisfactory anfragen</a
-            >
-          </div>
-        </details>
-        <details id="teamspeak" data-product="TeamSpeak">
-          <summary>TeamSpeak<small>Individuelles Angebot</small></summary>
-          <div>
-            <p>
-              Ein eigener Sprachserver für eure Gruppe. Wie viele Leute sollen
-              gleichzeitig im Channel sein?
-            </p>
-            <a class="btn" href="kontakt.html?product=teamspeak"
-              >TeamSpeak anfragen</a
-            >
-          </div>
-        </details>
-        <details id="rust-autowipe" data-product="Rust">
-          <summary>Rust<small>Individuelles Angebot</small></summary>
-          <div>
-            <p>
-              Automatische Backups für eure Welt. Gib bei der Anfrage euren
-              gewünschten Wipe-Rhythmus an.
-            </p>
-            <a class="btn" href="kontakt.html?product=rust-autowipe"
-              >Rust anfragen</a
-            >
-          </div>
-        </details>
-        <details id="counter-strike-2" data-product="Counter-Strike 2">
-          <summary>
-            Counter-Strike 2<small>Individuelles Angebot</small>
-          </summary>
-          <div>
-            <p>
-              Integrierter Voicechat und automatische Backups für Trainings und
-              Matches.
-            </p>
-            <a class="btn" href="kontakt.html?product=counter-strike-2"
-              >Counter-Strike 2 anfragen</a
-            >
-          </div>
-        </details>
-        <a class="more" href="produkte.html">Alle 12 Angebote ansehen</a>
-      </section>
-      <section class="faq">
-        <h2>Fragen?</h2>
-        <details>
-          <summary>Wie komme ich an meinen Server?</summary>
-          <p>
-            Wähle dein Spiel aus und schick uns eine Anfrage. Wir klären die
-            Ausstattung und den Preis mit dir. Nach der Bestellung richten wir
-            deinen Zugang ein.
-          </p>
-        </details>
-        <details>
-          <summary>Kann ich meine Welt mitbringen?</summary>
-          <p>
-            Schreib uns, welches Spiel, welche Version und welche Mods du nutzt.
-            Wir klären mit dir, wie du deinen Spielstand übertragen kannst.
-          </p>
-        </details>
-        <details>
-          <summary>Wie erreiche ich den Support?</summary>
-          <p>
-            Melde dich über unser
-            <a href="kontakt.html">Kontaktformular</a> oder erstelle ein Ticket
-            auf <a href="https://discord.gg/kgJV8tK932">Discord</a>. Der
-            reguläre Support ist kostenlos. Optional gibt es Prioritäts-Support
-            für 5,00 € im Monat.
-          </p>
-        </details>
-        <a class="more" href="support.html">Alle Fragen und Antworten</a>
-      </section>
-    </main>
-    <footer>
-      <div>
-        <a class="brand" href="index.html" aria-label="Flimando Startseite"
-          ><svg viewBox="0 0 50 46" aria-hidden="true">
-            <circle cx="10" cy="10" r="8" />
-            <circle cx="40" cy="10" r="8" />
-            <path d="M5 24C5 -3 45 -3 45 24Q45 33 25 33T5 24" />
-            <g fill="var(--navy)">
-              <ellipse cx="16" cy="20" rx="5" ry="6" />
-              <ellipse cx="34" cy="20" rx="5" ry="6" />
-              <path d="M21 25h8l-4 4z" />
-            </g>
-            <circle cx="17" cy="19" r="1.6" />
-            <circle cx="33" cy="19" r="1.6" />
-            <path
-              fill-rule="evenodd"
-              d="M3 34h44v10H3zM7 38v2h20v-2zm31 0v3h4v-3z"
-            /></svg
-          >flimando</a
-        >
-        <p>
-          Flimando Gamehosting ist eine Marke von
-          <a href="https://mndo.dev/">Mando Developing</a>.
-        </p>
-      </div>
-      <div>
-        <a href="produkte.html">Alle Server</a
-        ><a href="https://panel.flimando.com/">Server-Panel</a
-        ><a href="support.html">Support & FAQ</a
-        ><a href="kontakt.html">Kontakt</a>
-      </div>
-      <div>
-        <a href="https://discord.gg/kgJV8tK932">Discord</a
-        ><a href="https://de.trustpilot.com/review/flimando.com">Trustpilot</a
-        ><a href="https://twitter.com/flimando_dach">X / Twitter</a>
-      </div>
-      <div>
-        <a href="impressum.html">Impressum</a
-        ><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a
-        ><a href="security-acknowledgements.html">Security</a>
-      </div>
-    </footer>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
